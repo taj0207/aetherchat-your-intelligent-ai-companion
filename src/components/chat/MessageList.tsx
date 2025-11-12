@@ -8,14 +8,18 @@ export function MessageList() {
   const messages = useChatStore(s => s.messages);
   const streamingMessage = useChatStore(s => s.streamingMessage);
   const isProcessingMessage = useChatStore(s => s.isProcessingMessage);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   }, [messages, streamingMessage]);
   const hasMessages = messages.length > 0;
   return (
-    <ScrollArea className="flex-1">
+    <ScrollArea className="flex-1" viewportRef={scrollAreaRef}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 lg:py-12">
         {!hasMessages && !isProcessingMessage ? (
           <EmptyState />
@@ -47,7 +51,6 @@ export function MessageList() {
                 </div>
               </div>
             )}
-            <div ref={messagesEndRef} />
           </div>
         )}
       </div>
