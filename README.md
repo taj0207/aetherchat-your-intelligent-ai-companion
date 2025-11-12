@@ -1,6 +1,6 @@
 # AetherChat - Your Intelligent AI Companion
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/taj0207/aetherchat-your-intelligent-ai-companion)
 
 AetherChat is a visually stunning, high-performance AI chat application designed to be a clone of ChatGPT, built upon Cloudflare's serverless infrastructure. It leverages the power of Cloudflare Agents and Durable Objects for stateful, persistent conversations. The application features a minimalist and elegant user interface, focusing on clarity, usability, and a delightful user experience.
 
@@ -86,7 +86,7 @@ Deploying the application to Cloudflare is a simple, one-command process.
 
 Alternatively, deploy with a single click:
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/taj0207/aetherchat-your-intelligent-ai-companion)
 
 ## 📂 Project Structure
 
