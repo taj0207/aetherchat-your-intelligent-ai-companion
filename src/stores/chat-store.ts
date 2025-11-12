@@ -67,10 +67,17 @@ const useChatStore = create<ChatState & ChatActions>()(
     newSession: async () => {
       chatService.newSession();
       const newSessionId = chatService.getSessionId();
-      set({
-        activeSessionId: newSessionId,
-        messages: [],
-        streamingMessage: '',
+      const newSession: SessionInfo = {
+        id: newSessionId,
+        title: 'New Chat',
+        createdAt: Date.now(),
+        lastActive: Date.now(),
+      };
+      set((state) => {
+        state.sessions.unshift(newSession);
+        state.activeSessionId = newSessionId;
+        state.messages = [];
+        state.streamingMessage = '';
       });
     },
     switchSession: (sessionId: string) => {
